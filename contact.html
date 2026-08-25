@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webbutiken - Kontakt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Webbutiken</h1>
+
+    <nav>
+        <a href="index.html">Start</a>
+        <a href="products.html">Produkter</a>
+        <a href="about.html">Om oss</a>
+        <a href="contact.html">Kontakt</a>
+        <a href="privacy.html">Integritetspolicy</a>
+    </nav>
+</header>
+
+<main>
+
+    <section>
+        <h2>Kontakta oss</h2>
+
+        <p>
+            Har du en fråga om våra produkter eller vår webbutik?
+            Skicka gärna ett meddelande till oss genom formuläret.
+        </p>
+
+        <form>
+
+            <label for="name">Namn</label>
+            <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required>
+
+            <label for="email">E-post</label>
+            <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required>
+
+            <label for="subject">Ämne</label>
+            <select id="subject" name="subject" required>
+                <option value="">Välj ett ämne</option>
+                <option value="product">Produktfråga</option>
+                <option value="order">Beställning</option>
+                <option value="other">Övrigt</option>
+            </select>
+
+            <label for="message">Meddelande</label>
+            <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    required></textarea>
+
+            <button type="submit">Skicka</button>
+
+        </form>
+    </section>
+
+    <section>
+        <h2>Personuppgifter</h2>
+
+        <p>
+            När du använder kontaktformuläret behandlar vi de
+            personuppgifter som du skriver in, till exempel ditt
+            namn, din e-postadress och ditt meddelande.
+        </p>
+
+        <p>
+            Uppgifterna används för att vi ska kunna läsa och
+            besvara ditt meddelande.
+        </p>
+
+        <p>
+            Du kan läsa mer om hur vi hanterar personuppgifter i vår
+            <a href="privacy.html">integritetspolicy</a>.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Webbutiken</p>
+    <p>E-post: kontakt@webbutiken.se</p>
+    <p>&copy; 2026 Webbutiken. Alla rättigheter förbehållna.</p>
+    <a href="privacy.html">Integritetspolicy</a>
+</footer>
+
+</body>
+</html>
