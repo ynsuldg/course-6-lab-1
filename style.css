@@ -17,10 +17,6 @@ header {
     text-align: center;
 }
 
-header h1 {
-    margin: 0 0 15px;
-}
-
 nav {
     display: flex;
     justify-content: center;
@@ -149,6 +145,12 @@ footer a {
 
 footer a:hover {
     color: #ddd;
+}
+
+.site-title {
+    margin: 0 0 15px;
+    font-size: 2em;
+    font-weight: bold;
 }
 
 @media (max-width: 600px) {
