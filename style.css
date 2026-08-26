@@ -14,6 +14,9 @@ body {
 }
 
 header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: #1f2937;
     color: white;
     padding: 20px;
@@ -81,8 +84,24 @@ article {
 }
 
 .product-list article {
+    position: relative;
     width: 280px;
     max-width: 100%;
+}
+
+.product-list .product-card--badged {
+    padding-top: 55px;
+}
+
+.product-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    background-color: #b91c1c;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
 }
 
 article h2 {
