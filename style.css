@@ -104,6 +104,20 @@ article {
     border-radius: 5px;
 }
 
+.featured-products {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.featured-product {
+    width: 33.333%;
+}
+
+.featured-product img {
+    width: 100%;
+    max-width: none;
+}
+
 article h2 {
     margin-top: 0;
 }
@@ -203,6 +217,12 @@ footer a:hover {
     font-weight: bold;
 }
 
+@media (max-width: 900px) {
+    .featured-product {
+        width: 50%;
+    }
+}
+
 @media (max-width: 600px) {
     nav {
         flex-direction: column;
@@ -216,5 +236,9 @@ footer a:hover {
     section,
     article {
         padding: 15px;
+    }
+
+    .featured-product {
+        width: 100%;
     }
 }
