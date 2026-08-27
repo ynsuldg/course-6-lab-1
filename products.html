@@ -45,6 +45,14 @@
 
                 <p>Pris: 599 kr</p>
 
+                <label for="quantity-1">Antal</label>
+                <input
+                        class="product-quantity"
+                        id="quantity-1"
+                        type="number"
+                        min="1"
+                        value="1">
+
                 <button
                         type="button"
                         class="add-to-cart"
@@ -65,6 +73,14 @@
                 </p>
 
                 <p>Pris: 299 kr</p>
+
+                <label for="quantity-2">Antal</label>
+                <input
+                        class="product-quantity"
+                        id="quantity-2"
+                        type="number"
+                        min="1"
+                        value="1">
 
                 <button
                         type="button"
@@ -88,6 +104,14 @@
 
                 <p>Pris: 249 kr</p>
 
+                <label for="quantity-3">Antal</label>
+                <input
+                        class="product-quantity"
+                        id="quantity-3"
+                        type="number"
+                        min="1"
+                        value="1">
+
                 <button
                         type="button"
                         class="add-to-cart"
@@ -110,6 +134,14 @@
 
                 <p>Pris: 449 kr</p>
 
+                <label for="quantity-4">Antal</label>
+                <input
+                        class="product-quantity"
+                        id="quantity-4"
+                        type="number"
+                        min="1"
+                        value="1">
+
                 <button
                         type="button"
                         class="add-to-cart"
@@ -131,6 +163,14 @@
 
                 <p>Pris: 399 kr</p>
 
+                <label for="quantity-5">Antal</label>
+                <input
+                        class="product-quantity"
+                        id="quantity-5"
+                        type="number"
+                        min="1"
+                        value="1">
+
                 <button
                         type="button"
                         class="add-to-cart"
@@ -141,6 +181,24 @@
         </div>
 
     </section>
+
+    <aside
+            id="shopping-cart"
+            class="shopping-cart is-hidden"
+            aria-hidden="true">
+        <h2>Varukorg</h2>
+
+        <p class="empty-cart-message">Varukorgen är tom.</p>
+        <ul class="cart-items"></ul>
+    </aside>
+
+    <button
+            type="button"
+            class="cart-toggle"
+            aria-controls="shopping-cart"
+            aria-expanded="false">
+        Visa varukorg
+    </button>
 
 </main>
 
