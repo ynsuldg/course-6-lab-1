@@ -104,6 +104,30 @@ article {
     border-radius: 5px;
 }
 
+.product-quantity {
+    width: 80px;
+}
+
+.shopping-cart {
+    max-width: 600px;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.shopping-cart h2 {
+    margin-top: 0;
+}
+
+.cart-items {
+    padding-left: 20px;
+}
+
+.is-hidden {
+    display: none;
+}
+
 .featured-products {
     display: flex;
     flex-wrap: wrap;
