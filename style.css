@@ -271,9 +271,13 @@ footer a:hover {
 
     .menu-toggle {
         display: block;
+        width: 42px;
+        height: 42px;
         margin: 0;
-        padding: 8px 12px;
+        padding: 0;
         border: 1px solid white;
+        font-size: 1.5em;
+        line-height: 1;
     }
 
     nav {
