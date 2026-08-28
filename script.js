@@ -1,9 +1,70 @@
-const addToCartButtons = document.querySelectorAll(".add-to-cart");
+const productList = document.getElementById("productList");
 const cartToggleButton = document.querySelector(".cart-toggle");
 const shoppingCart = document.querySelector("#shopping-cart");
 const cartItems = document.querySelector(".cart-items");
 const emptyCartMessage = document.querySelector(".empty-cart-message");
 const cart = {};
+let products = [];
+
+async function loadProducts() {
+    try {
+        const response = await fetch("./products.json");
+
+        if (!response.ok) {
+            throw new Error(`HTTP-fel: ${response.status}`);
+        }
+
+        products = await response.json();
+        renderProducts(products);
+    } catch (error) {
+        console.error("Produkterna kunde inte hämtas:", error);
+    }
+}
+
+function renderProducts(productData) {
+    productList.textContent = "";
+
+    productData.forEach(function (product) {
+        const article = document.createElement("article");
+
+        if (product.badge) {
+            article.classList.add("product-card--badged");
+
+            const badge = document.createElement("span");
+            badge.classList.add("product-badge");
+            badge.textContent = product.badge;
+            article.appendChild(badge);
+        }
+
+        const heading = document.createElement("h2");
+        heading.textContent = product.name;
+        article.appendChild(heading);
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.imageAlt;
+        article.appendChild(image);
+
+        const description = document.createElement("p");
+        description.textContent = product.description;
+        article.appendChild(description);
+
+        const price = document.createElement("p");
+        price.textContent = `Pris: ${product.price} kr`;
+        article.appendChild(price);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.classList.add("add-to-cart");
+        button.textContent = "Lägg i varukorg";
+        button.addEventListener("click", function () {
+            alert(`Vara lagd i varukorg: ${product.name}`);
+        });
+        article.appendChild(button);
+
+        productList.appendChild(article);
+    });
+}
 
 function showCart() {
     shoppingCart.classList.remove("is-hidden");
@@ -40,21 +101,6 @@ function updateCart() {
     });
 }
 
-addToCartButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-        const productName = button.dataset.name;
-        const productCard = button.closest("article");
-        const quantityInput = productCard.querySelector(".product-quantity");
-        const quantity = Number(quantityInput.value);
-
-        if (quantity < 1) {
-            return;
-        }
-
-        cart[productName] = (cart[productName] || 0) + quantity;
-        updateCart();
-        alert(`Vara lagd i varukorg: ${productName}`);
-    });
-});
-
 cartToggleButton.addEventListener("click", toggleCart);
+
+loadProducts();
