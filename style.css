@@ -169,6 +169,7 @@ textarea:focus-visible {
 }
 
 header a:focus-visible,
+header button:focus-visible,
 footer a:focus-visible {
     outline-color: #ffbf47;
 }
@@ -244,6 +245,10 @@ footer a:hover {
     font-weight: bold;
 }
 
+.menu-toggle {
+    display: none;
+}
+
 @media (max-width: 900px) {
     .featured-product {
         width: 50%;
@@ -251,9 +256,36 @@ footer a:hover {
 }
 
 @media (max-width: 600px) {
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+    }
+
+    .site-title {
+        margin: 0;
+        font-size: 1.5em;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin: 0;
+        padding: 8px 12px;
+        border: 1px solid white;
+    }
+
     nav {
+        display: none;
+        width: 100%;
+        padding-top: 10px;
         flex-direction: column;
         align-items: center;
+    }
+
+    nav.open {
+        display: flex;
     }
 
     main {
