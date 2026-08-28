@@ -53,17 +53,42 @@ function renderProducts(productData) {
         price.textContent = `Pris: ${product.price} kr`;
         article.appendChild(price);
 
+        const quantityLabel = document.createElement("label");
+        quantityLabel.htmlFor = `quantity-${product.id}`;
+        quantityLabel.textContent = "Antal";
+        article.appendChild(quantityLabel);
+
+        const quantityInput = document.createElement("input");
+        quantityInput.id = `quantity-${product.id}`;
+        quantityInput.type = "number";
+        quantityInput.min = "1";
+        quantityInput.value = "1";
+        quantityInput.classList.add("product-quantity");
+        article.appendChild(quantityInput);
+
         const button = document.createElement("button");
         button.type = "button";
         button.classList.add("add-to-cart");
         button.textContent = "Lägg i varukorg";
         button.addEventListener("click", function () {
+            const quantity = Number(quantityInput.value);
+
+            if (quantity < 1) {
+                return;
+            }
+
+            addProductToCart(product.id, quantity);
             alert(`Vara lagd i varukorg: ${product.name}`);
         });
         article.appendChild(button);
 
         productList.appendChild(article);
     });
+}
+
+function addProductToCart(productId, quantity) {
+    cart[productId] = (cart[productId] || 0) + quantity;
+    updateCart();
 }
 
 function showCart() {
@@ -91,12 +116,20 @@ function toggleCart() {
 function updateCart() {
     cartItems.textContent = "";
 
-    const productNames = Object.keys(cart);
-    emptyCartMessage.classList.toggle("is-hidden", productNames.length > 0);
+    const productIds = Object.keys(cart);
+    emptyCartMessage.classList.toggle("is-hidden", productIds.length > 0);
 
-    productNames.forEach(function (productName) {
+    productIds.forEach(function (productId) {
+        const product = products.find(function (item) {
+            return item.id === Number(productId);
+        });
+
+        if (!product) {
+            return;
+        }
+
         const cartItem = document.createElement("li");
-        cartItem.textContent = `${productName}: ${cart[productName]} st`;
+        cartItem.textContent = `${product.name}: ${cart[productId]} st`;
         cartItems.appendChild(cartItem);
     });
 }
