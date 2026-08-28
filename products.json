@@ -5,7 +5,7 @@
         "description": "Bekväma trådlösa hörlurar med tydligt ljud och lång batteritid.",
         "price": 599,
         "image": "images/product-1.jpg",
-        "imageAlt": "Trådlösa hörlurar",
+        "imageAlt": "Svarta trådlösa over-ear-hörlurar",
         "badge": "Nyhet"
     },
     {
@@ -14,7 +14,7 @@
         "description": "En praktisk vattenflaska som hjälper dig att komma ihåg att dricka vatten under dagen.",
         "price": 299,
         "image": "images/product-2.jpg",
-        "imageAlt": "Smart vattenflaska",
+        "imageAlt": "Vattenflaska i rostfritt stål med blå detaljer",
         "badge": ""
     },
     {
@@ -23,7 +23,7 @@
         "description": "Ladda din mobiltelefon snabbt och enkelt utan att använda en laddningskabel.",
         "price": 249,
         "image": "images/product-3.jpg",
-        "imageAlt": "Trådlös laddare",
+        "imageAlt": "Svart rund trådlös laddningsplatta",
         "badge": "Rea"
     },
     {
@@ -32,7 +32,7 @@
         "description": "En kompakt trådlös högtalare med kraftfullt ljud som är enkel att ta med.",
         "price": 449,
         "image": "images/product-4.jpg",
-        "imageAlt": "Bluetooth-högtalare",
+        "imageAlt": "Mörkblå kompakt Bluetooth-högtalare",
         "badge": "Populär"
     },
     {
@@ -41,7 +41,7 @@
         "description": "En modern bordslampa med justerbar ljusstyrka som passar både arbete och avkoppling.",
         "price": 399,
         "image": "images/product-5.jpg",
-        "imageAlt": "Smart bordslampa",
+        "imageAlt": "Vit justerbar bordslampa med trädetaljer",
         "badge": ""
     }
 ]
